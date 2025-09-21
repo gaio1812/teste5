@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.4), rgba(0,0,0,0.4)),
+    url('fundo.png') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: 'Lora', serif;
+}
+
+/* Cartinha */
+.pergaminho {
+  background: rgba(255,250,240,0.95);
+  width: 92%;
+  max-width: 520px;
+  height: 70vh;              /* altura fixa para permitir rolagem */
+  border-radius: 25px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.06);
+  border: 2px dashed #ff99bb;
+  display: flex;
+  flex-direction: column;
+  overflow:  visible;          /* impede rolagem no container principal */
+  animation: aparecerFofo 1.5s ease;
+  position: relative;
+}
+
+/* Ícone no topo */
+.pergaminho::before {
+  content: '💌';
+  font-size: 2em;
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffe6f1;
+  padding: 4px 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+/* Cabeçalho fixo */
+.cabecalho {
+
+  padding: 20px;
+  background: #ffe6f1;
+  text-align: center;
+  flex-shrink: 0;
+  border-top-left-radius: 25px;   /* arredonda canto superior esquerdo */
+  border-top-right-radius: 25px;  /* arredonda canto superior direito */
+}
+
+
+.cabecalho h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: #FF6B6B;
+  margin: 0;
+}
+
+/* Conteúdo rolável */
+.conteudo {
+  padding: 20px;
+  overflow-y: auto;          /* rolagem só aqui */
+  font-size: 1.3rem;
+  color: #8b4a5a;
+  line-height: 1.6;
+}
+
+/* Barra de rolagem personalizada (opcional) */
+.conteudo::-webkit-scrollbar {
+  width: 6px;
+}
+.conteudo::-webkit-scrollbar-thumb {
+  background-color: #ff99bb;
+  border-radius: 3px;
+}
+
+/* Animação */
+@keyframes aparecerFofo {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsivo */
+@media (max-width: 400px) {
+  .pergaminho {
+    height: 90vh;
+    border-radius: 16px;
+  }
+  .cabecalho h1 {
+    font-size: 2.2rem;
+  }
+  .conteudo {
+    font-size: 1.1rem;
+  }
+}
